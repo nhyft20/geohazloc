@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-label="GeoSense ID logo">
+  <title>GeoSense ID</title>
+  <rect width="640" height="160" rx="18" fill="#0f2a43"/>
+  <g transform="translate(36 22)">
+    <path d="M58 0C26 0 2 24 2 55c0 40 56 84 56 84s56-44 56-84C114 24 90 0 58 0z" fill="#1fa2a6"/>
+    <circle cx="58" cy="52" r="22" fill="#0f2a43"/>
+    <path d="M44 52h28M58 38v28" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="58" cy="52" r="9" fill="none" stroke="#ffd166" stroke-width="3"/>
+  </g>
+  <text x="170" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#ffffff">GeoSense <tspan fill="#ffd166">ID</tspan></text>
+  <text x="172" y="116" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#9fd8da">Place names and coordinates from Scopus metadata</text>
+</svg>

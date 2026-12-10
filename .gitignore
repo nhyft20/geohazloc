@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets
+githubtoken*
+*.token
+.env
+
+# Large / third-party data - never commit
+*.parquet
+*.pkl
+*.bak*
+*.log
+*.err
+*.xlsx
+output*/
+data/gazetteer/
+data/input/
+geosense_gazetteer.tsv
+downloads/
+
+# Scopus exports and results derived from abstracts (Scopus terms forbid redistribution)
+scopus*.csv
+!examples/sample_scopus.csv
+
+.ipynb_checkpoints/
+.DS_Store
