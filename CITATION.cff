@@ -1,11 +1,16 @@
 cff-version: 1.2.0
-message: "If you use GeoSense ID in your research, please cite it as below."
-title: "GeoSense ID: geoparsing of Scopus metadata with GeoNames"
+message: "If you use GeoHazLoc in your research, please cite it as below."
+title: "GeoHazLoc: Tracing Geological Hazard Study Locations in Scopus Metadata"
+abstract: >-
+  GeoHazLoc reads the titles, abstracts and author keywords of Scopus records, finds the place names in them
+  and resolves each name to a GeoNames record with latitude, longitude and a confidence score, so that the
+  locations of geological hazard studies (earthquakes, volcanic eruptions, tsunamis, landslides) can be traced
+  and mapped. It is tuned for Indonesian studies and can be used for Scopus exports on any topic.
 type: software
 version: 0.1.0
 date-released: 2026-12-10
 license: MIT
-repository-code: "https://github.com/nhyft20/geosense-id"
+repository-code: "https://github.com/nhyft20/geohazloc"
 authors:
   - family-names: "Hanif"
     given-names: "Muhammad"
@@ -15,3 +20,5 @@ keywords:
   - Scopus
   - GeoNames
   - Indonesia
+  - geological hazard
+  - bibliometrics

@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="GeoSense ID logo" width="520">
+  <img src="assets/logo.svg" alt="GeoHazLoc logo" width="520">
 </p>
 
 <p align="center">
-  <a href="https://github.com/nhyft20/geosense-id/actions/workflows/ci.yml"><img alt="tests" src="https://github.com/nhyft20/geosense-id/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/nhyft20/geohazloc/actions/workflows/ci.yml"><img alt="tests" src="https://github.com/nhyft20/geohazloc/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white">
   <img alt="pandas" src="https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white">
   <img alt="NumPy" src="https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white">
@@ -14,18 +14,18 @@
   <img alt="Data: GeoNames CC BY 4.0" src="https://img.shields.io/badge/data-GeoNames%20CC%20BY%204.0-blue">
 </p>
 
-# GeoSense ID
+# GeoHazLoc: Tracing Geological Hazard Study Locations in Scopus Metadata
 
-**Tracing disaster locations in Scopus: turn a pile of Scopus metadata into a table of places and coordinates.**
+**Turn a pile of Scopus metadata into a table of places and coordinates.**
 
-GeoSense ID reads the title, abstract and author keywords of each paper in a Scopus export, finds the place names in them
+GeoHazLoc reads the title, abstract and author keywords of each paper in a Scopus export, finds the place names in them
 (provinces, regencies, cities, volcanoes, rivers, islands, seas, explicit `0.20°S, 100.32°E` coordinates, ...),
 and resolves each name to a [GeoNames](https://www.geonames.org/) record with latitude and longitude, a confidence score and a
 `keep_for_map` flag. It is tuned for Indonesian studies (English abstracts that use Indonesian place names, "Kabupaten X" / "X Regency",
 "Gunung Merapi" / "Mount Merapi", ...) but works for any country covered by the gazetteer you build.
 
 It is useful when you have **thousands of Scopus records** and want to know *where* the research happened: maps of publication
-density, study-area coverage per province, hazard-vs-research gaps, and so on. The main use case is geological-disaster research (earthquakes, volcanic eruptions, tsunamis, landslides): which hazard zones are studied a lot, and which hardly at all. The same engine can later be extended to other
+density, study-area coverage per province, hazard-vs-research gaps, and so on. The main use case is geological hazard research (earthquakes, volcanic eruptions, tsunamis, landslides): which hazard zones are studied a lot, and which hardly at all. The same engine can later be extended to other
 bibliographic sources.
 
 - Context-based disambiguation: "Merapi" resolves to the volcano, not a village; "Toba" to the lake, not a city in Japan.
@@ -40,20 +40,20 @@ bibliographic sources.
 Requires Python 3.9 or newer.
 
 ```bash
-pip install git+https://github.com/nhyft20/geosense-id.git
+pip install git+https://github.com/nhyft20/geohazloc.git
 ```
 
 With the optional NER extra (GLiNER + PyTorch; only needed if you run GLiNER on your own machine):
 
 ```bash
-pip install "geosense-id[ner] @ git+https://github.com/nhyft20/geosense-id.git"
+pip install "geohazloc[ner] @ git+https://github.com/nhyft20/geohazloc.git"
 ```
 
 From a clone (for development and tests):
 
 ```bash
-git clone https://github.com/nhyft20/geosense-id.git
-cd geosense-id
+git clone https://github.com/nhyft20/geohazloc.git
+cd geohazloc
 pip install -e ".[dev]"
 pytest
 ```
@@ -63,8 +63,8 @@ pytest
 **1. Build the gazetteer once** (about 1 minute, ~60 MB; downloads GeoNames for Indonesia and all world cities above 15,000 people):
 
 ```bash
-geosense build-gazetteer
-# other countries too:  geosense build-gazetteer --countries ID MY SG
+geohazloc build-gazetteer
+# other countries too:  geohazloc build-gazetteer --countries ID MY SG
 ```
 
 It is stored in `~/.geosense/` (change with the `GEOSENSE_HOME` or `GEOSENSE_GAZETTEER` environment variables).
@@ -72,15 +72,15 @@ It is stored in `~/.geosense/` (change with the `GEOSENSE_HOME` or `GEOSENSE_GAZ
 **2. Try the built-in test sentences and the example file:**
 
 ```bash
-geosense selftest
-geosense parse --input examples/sample_scopus.csv --out sample_entities.csv --save-dropped
+geohazloc selftest
+geohazloc parse --input examples/sample_scopus.csv --out sample_entities.csv --save-dropped
 ```
 
 **3. Run it on your own Scopus export.** In Scopus choose *Export > CSV* and include at least `EID`, `Year`, `Title`, `Abstract`
 and `Author Keywords`:
 
 ```bash
-geosense parse --input scopus.csv --out entities.csv --save-dropped
+geohazloc parse --input scopus.csv --out entities.csv --save-dropped
 ```
 
 Several files can be given after `--input`; `.xlsx` is accepted too. Other column names:
@@ -129,7 +129,7 @@ mention (river, fault, volcano, person, organisation, ...), which removes names 
 It is slow on a CPU, so run it in Google Colab:
 
 ```bash
-geosense parse --input scopus.csv --export-texts texts_for_ner.parquet     # 1. local: export the texts
+geohazloc parse --input scopus.csv --export-texts texts_for_ner.parquet     # 1. local: export the texts
 ```
 
 2. Upload `texts_for_ner.parquet` to `MyDrive/geosense/` and run [`notebooks/colab_gliner_spans.py`](notebooks/colab_gliner_spans.py) in Colab
@@ -137,7 +137,7 @@ geosense parse --input scopus.csv --export-texts texts_for_ner.parquet     # 1. 
 3. Download `ner_spans.parquet` and run:
 
 ```bash
-geosense parse --input scopus.csv --ner-spans ner_spans.parquet --out entities.csv --save-dropped
+geohazloc parse --input scopus.csv --ner-spans ner_spans.parquet --out entities.csv --save-dropped
 ```
 
 You can also run GLiNER locally with `--gliner urchade/gliner_multi-v2.1` (needs the `[ner]` extra). Use the **v2.1** model
@@ -145,8 +145,8 @@ You can also run GLiNER locally with `--gliner urchade/gliner_multi-v2.1` (needs
 
 ## Measuring quality
 
-`geosense audit sample` draws a random sample of documents, with the output of two runs side by side, into an Excel workbook.
-Fill the columns `benar_nama` and `benar_koordinat` with 1 or 0 and run `geosense audit score --file <workbook>` to get precision and an
+`geohazloc audit sample` draws a random sample of documents, with the output of two runs side by side, into an Excel workbook.
+Fill the columns `benar_nama` and `benar_koordinat` with 1 or 0 and run `geohazloc audit score --file <workbook>` to get precision and an
 approximate recall. On the author's own audit of Indonesian disaster papers (200 documents) the v2 pipeline reached about 99% precision
 and an estimated 77% recall. The packaged gazetteer is rebuilt from GeoNames and is not byte-identical to the one used in that audit
 (about 98% of mapped document-location pairs coincide on a 3,000-abstract check), so please audit a sample of your own corpus.

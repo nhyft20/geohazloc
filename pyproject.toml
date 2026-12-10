@@ -3,15 +3,15 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "geosense-id"
+name = "geohazloc"
 version = "0.1.0"
-description = "Geoparsing of Scopus metadata: place names and coordinates from titles, abstracts and keywords, using GeoNames."
+description = "Tracing geological hazard study locations in Scopus metadata: place names and coordinates from titles, abstracts and keywords, using GeoNames."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Muhammad Hanif", email = "Hanif.geotek@gmail.com" }]
-keywords = ["geoparsing", "toponym", "scopus", "bibliometrics", "geonames", "gazetteer", "NER", "indonesia"]
+keywords = ["geological-hazard", "geoparsing", "toponym", "scopus", "bibliometrics", "geonames", "gazetteer", "NER", "indonesia"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
@@ -36,10 +36,11 @@ ner = ["gliner", "torch"]
 dev = ["pytest"]
 
 [project.urls]
-Homepage = "https://github.com/nhyft20/geosense-id"
-Issues = "https://github.com/nhyft20/geosense-id/issues"
+Homepage = "https://github.com/nhyft20/geohazloc"
+Issues = "https://github.com/nhyft20/geohazloc/issues"
 
 [project.scripts]
+geohazloc = "geosense.cli:main"
 geosense = "geosense.cli:main"
 
 [tool.setuptools.packages.find]

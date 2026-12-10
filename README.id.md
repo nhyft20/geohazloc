@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="Logo GeoSense ID" width="520">
+  <img src="assets/logo.svg" alt="Logo GeoHazLoc" width="520">
 </p>
 
 <p align="center">
-  <a href="https://github.com/nhyft20/geosense-id/actions/workflows/ci.yml"><img alt="tests" src="https://github.com/nhyft20/geosense-id/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/nhyft20/geohazloc/actions/workflows/ci.yml"><img alt="tests" src="https://github.com/nhyft20/geohazloc/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white">
   <img alt="pandas" src="https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white">
   <img alt="NumPy" src="https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white">
@@ -13,31 +13,31 @@
   <img alt="Lisensi MIT" src="https://img.shields.io/badge/License-MIT-green.svg">
 </p>
 
-# GeoSense ID (Bahasa Indonesia)
+# GeoHazLoc: Pelacak Lokasi Studi Geological Hazard dari Metadata Scopus
 
-**Jejak lokasi bencana di Scopus: ubah ribuan metadata Scopus menjadi tabel nama tempat dan koordinat.**
+**Ubah ribuan metadata Scopus menjadi tabel nama tempat dan koordinat.**
 
-GeoSense ID membaca judul, abstrak, dan kata kunci penulis dari ekspor Scopus, menemukan nama tempat di dalamnya
+GeoHazLoc membaca judul, abstrak, dan kata kunci penulis dari ekspor Scopus, menemukan nama tempat di dalamnya
 (provinsi, kabupaten/kota, gunung, sungai, pulau, laut, serta koordinat yang tertulis langsung seperti `0.20°S, 100.32°E`),
 lalu memetakan tiap nama ke data [GeoNames](https://www.geonames.org/) lengkap dengan lintang-bujur, skor keyakinan (`confidence`),
 dan penanda `keep_for_map`. Dirancang untuk riset tentang Indonesia (abstrak berbahasa Inggris dengan nama tempat Indonesia,
 "Kabupaten X" / "X Regency", "Gunung Merapi" / "Mount Merapi"), tetapi bisa dipakai untuk negara lain.
 
 Berguna ketika Anda punya **banyak metadata Scopus** dan ingin tahu *di mana* penelitian dilakukan: peta kepadatan publikasi,
-cakupan lokasi studi per provinsi, kesenjangan riset kebencanaan, dan sebagainya. Kasus pemakaian utamanya adalah riset kebencanaan geologi (gempa bumi, letusan gunung api, tsunami, longsor): zona rawan mana yang banyak diteliti dan mana yang jarang. Mesin yang sama bisa dikembangkan ke sumber lain.
+cakupan lokasi studi per provinsi, kesenjangan riset kebencanaan, dan sebagainya. Kasus pemakaian utamanya adalah riset geological hazard (gempa bumi, letusan gunung api, tsunami, longsor): zona rawan mana yang banyak diteliti dan mana yang jarang. Mesin yang sama bisa dikembangkan ke sumber lain.
 
 ## Instalasi
 
 Butuh Python 3.9 atau lebih baru.
 
 ```bash
-pip install git+https://github.com/nhyft20/geosense-id.git
+pip install git+https://github.com/nhyft20/geohazloc.git
 ```
 
 Dengan tambahan NER opsional (GLiNER + PyTorch, hanya jika GLiNER dijalankan di komputer sendiri):
 
 ```bash
-pip install "geosense-id[ner] @ git+https://github.com/nhyft20/geosense-id.git"
+pip install "geohazloc[ner] @ git+https://github.com/nhyft20/geohazloc.git"
 ```
 
 ## Cara pakai
@@ -45,7 +45,7 @@ pip install "geosense-id[ner] @ git+https://github.com/nhyft20/geosense-id.git"
 **1. Bangun gazetteer sekali saja** (sekitar 1 menit, ~60 MB; mengunduh GeoNames Indonesia dan kota dunia > 15.000 penduduk):
 
 ```bash
-geosense build-gazetteer
+geohazloc build-gazetteer
 ```
 
 Hasilnya disimpan di `~/.geosense/` (ubah dengan variabel lingkungan `GEOSENSE_HOME` atau `GEOSENSE_GAZETTEER`).
@@ -53,15 +53,15 @@ Hasilnya disimpan di `~/.geosense/` (ubah dengan variabel lingkungan `GEOSENSE_H
 **2. Coba contoh bawaan:**
 
 ```bash
-geosense selftest
-geosense parse --input examples/sample_scopus.csv --out sample_entities.csv --save-dropped
+geohazloc selftest
+geohazloc parse --input examples/sample_scopus.csv --out sample_entities.csv --save-dropped
 ```
 
 **3. Jalankan pada ekspor Scopus Anda.** Di Scopus pilih *Export > CSV* dan sertakan minimal kolom `EID`, `Year`, `Title`,
 `Abstract`, dan `Author Keywords`:
 
 ```bash
-geosense parse --input scopus.csv --out entities.csv --save-dropped
+geohazloc parse --input scopus.csv --out entities.csv --save-dropped
 ```
 
 Boleh memberi beberapa file sekaligus setelah `--input`, dan `.xlsx` juga didukung. Nama kolom lain: `--id-col`, `--year-col`,
@@ -93,22 +93,22 @@ GLiNER memberi label jenis tempat (sungai, sesar, gunung, orang, organisasi) seh
 akurat. Di CPU lambat, jadi jalankan di Colab:
 
 ```bash
-geosense parse --input scopus.csv --export-texts texts_for_ner.parquet
+geohazloc parse --input scopus.csv --export-texts texts_for_ner.parquet
 ```
 
 Unggah `texts_for_ner.parquet` ke `MyDrive/geosense/`, jalankan [`notebooks/colab_gliner_spans.py`](notebooks/colab_gliner_spans.py)
 di Colab dengan GPU (T4 cukup; bisa dilanjutkan bila sesi terputus), unduh `ner_spans.parquet`, lalu:
 
 ```bash
-geosense parse --input scopus.csv --ner-spans ner_spans.parquet --out entities.csv --save-dropped
+geohazloc parse --input scopus.csv --ner-spans ner_spans.parquet --out entities.csv --save-dropped
 ```
 
 Gunakan model **`urchade/gliner_multi-v2.1`** (Apache-2.0); model lama `gliner_multi` berlisensi CC BY-NC.
 
 ## Mengukur kualitas
 
-`geosense audit sample` mengambil sampel dokumen acak ke workbook Excel. Isi kolom `benar_nama` dan `benar_koordinat` dengan 1 atau 0,
-lalu jalankan `geosense audit score --file <workbook>` untuk presisi dan perkiraan recall. Pada audit penulis (200 dokumen riset
+`geohazloc audit sample` mengambil sampel dokumen acak ke workbook Excel. Isi kolom `benar_nama` dan `benar_koordinat` dengan 1 atau 0,
+lalu jalankan `geohazloc audit score --file <workbook>` untuk presisi dan perkiraan recall. Pada audit penulis (200 dokumen riset
 kebencanaan Indonesia) pipeline v2 mencapai presisi sekitar 99% dan perkiraan recall 77%. Gazetteer paket ini dibangun ulang dari GeoNames
 dan tidak identik dengan yang dipakai pada audit tersebut, jadi sebaiknya audit sampel dari korpus Anda sendiri.
 
