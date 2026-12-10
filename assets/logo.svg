@@ -8,5 +8,5 @@
     <circle cx="58" cy="52" r="9" fill="none" stroke="#ffd166" stroke-width="3"/>
   </g>
   <text x="170" y="84" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#ffffff">GeoSense <tspan fill="#ffd166">ID</tspan></text>
-  <text x="172" y="116" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#9fd8da">Place names and coordinates from Scopus metadata</text>
+  <text x="172" y="116" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#9fd8da">Place names and coordinates from Scopus metadata</text>
 </svg>
