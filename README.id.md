@@ -15,7 +15,7 @@
 
 # GeoSense ID (Bahasa Indonesia)
 
-**Ubah ribuan metadata Scopus menjadi tabel nama tempat dan koordinat.**
+**Jejak lokasi bencana di Scopus: ubah ribuan metadata Scopus menjadi tabel nama tempat dan koordinat.**
 
 GeoSense ID membaca judul, abstrak, dan kata kunci penulis dari ekspor Scopus, menemukan nama tempat di dalamnya
 (provinsi, kabupaten/kota, gunung, sungai, pulau, laut, serta koordinat yang tertulis langsung seperti `0.20°S, 100.32°E`),
@@ -24,7 +24,7 @@ dan penanda `keep_for_map`. Dirancang untuk riset tentang Indonesia (abstrak ber
 "Kabupaten X" / "X Regency", "Gunung Merapi" / "Mount Merapi"), tetapi bisa dipakai untuk negara lain.
 
 Berguna ketika Anda punya **banyak metadata Scopus** dan ingin tahu *di mana* penelitian dilakukan: peta kepadatan publikasi,
-cakupan lokasi studi per provinsi, kesenjangan riset kebencanaan, dan sebagainya. Mesin yang sama bisa dikembangkan ke sumber lain.
+cakupan lokasi studi per provinsi, kesenjangan riset kebencanaan, dan sebagainya. Kasus pemakaian utamanya adalah riset kebencanaan geologi (gempa bumi, letusan gunung api, tsunami, longsor): zona rawan mana yang banyak diteliti dan mana yang jarang. Mesin yang sama bisa dikembangkan ke sumber lain.
 
 ## Instalasi
 
