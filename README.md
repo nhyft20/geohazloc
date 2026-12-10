@@ -16,7 +16,7 @@
 
 # GeoSense ID
 
-**Turn a pile of Scopus metadata into a table of places and coordinates.**
+**Tracing disaster locations in Scopus: turn a pile of Scopus metadata into a table of places and coordinates.**
 
 GeoSense ID reads the title, abstract and author keywords of each paper in a Scopus export, finds the place names in them
 (provinces, regencies, cities, volcanoes, rivers, islands, seas, explicit `0.20°S, 100.32°E` coordinates, ...),
@@ -25,7 +25,7 @@ and resolves each name to a [GeoNames](https://www.geonames.org/) record with la
 "Gunung Merapi" / "Mount Merapi", ...) but works for any country covered by the gazetteer you build.
 
 It is useful when you have **thousands of Scopus records** and want to know *where* the research happened: maps of publication
-density, study-area coverage per province, hazard-vs-research gaps, and so on. The same engine can later be extended to other
+density, study-area coverage per province, hazard-vs-research gaps, and so on. The main use case is geological-disaster research (earthquakes, volcanic eruptions, tsunamis, landslides): which hazard zones are studied a lot, and which hardly at all. The same engine can later be extended to other
 bibliographic sources.
 
 - Context-based disambiguation: "Merapi" resolves to the volcano, not a village; "Toba" to the lake, not a city in Japan.
